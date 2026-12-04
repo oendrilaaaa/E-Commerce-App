@@ -1,0 +1,439 @@
+
+{% extends 'myshop/basic.html' %}
+
+{% block title %}About Us - My Shopping Cart{% endblock %}
+
+{% block body %}
+
+<style>
+    .about-page {
+        background: #F5F7FA;
+        padding-bottom: 60px;
+    }
+
+    /* Hero Section */
+    .about-hero {
+        background: #172B4D;
+        color: white;
+        padding: 75px 0;
+        text-align: center;
+    }
+
+    .about-hero h1 {
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .about-hero p {
+        color: #D5DEEB;
+        font-size: 17px;
+        max-width: 700px;
+        margin: auto;
+        line-height: 1.8;
+    }
+
+    .hero-tag {
+        display: inline-block;
+        background: rgba(249, 115, 22, 0.15);
+        color: #FFA366;
+        padding: 7px 18px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    /* Common Sections */
+    .about-section {
+        padding: 65px 0 20px;
+    }
+
+    .section-heading {
+        color: #172B4D;
+        font-size: 29px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .section-text {
+        color: #64748B;
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .accent-line {
+        width: 55px;
+        height: 4px;
+        background: #F97316;
+        border-radius: 5px;
+        margin-bottom: 25px;
+    }
+
+    /* About Project Card */
+    .project-card {
+        background: white;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 5px 22px rgba(23, 43, 77, 0.05);
+        height: 100%;
+    }
+
+    .project-icon {
+        width: 55px;
+        height: 55px;
+        background: #FFF0E5;
+        color: #F97316;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .project-card h4 {
+        color: #172B4D;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .project-card p {
+        color: #64748B;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* Developer Section */
+    .developer-section {
+        background: white;
+        border-radius: 12px;
+        padding: 40px;
+        box-shadow: 0 5px 22px rgba(23, 43, 77, 0.05);
+    }
+
+    .developer-label {
+        color: #F97316;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .developer-section h3 {
+        color: #172B4D;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 12px 0;
+    }
+
+    .developer-section p {
+        color: #64748B;
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .developer-badge {
+        display: inline-block;
+        background: #F5F7FA;
+        color: #334155;
+        border: 1px solid #E2E8F0;
+        border-radius: 6px;
+        padding: 8px 13px;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 5px 4px 5px 0;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+        background: white;
+        border-radius: 10px;
+        padding: 28px 23px;
+        height: 100%;
+        border: 1px solid #E8EDF3;
+        transition: 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(23, 43, 77, 0.08);
+    }
+
+    .feature-card h5 {
+        color: #172B4D;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 15px 0 10px;
+    }
+
+    .feature-card p {
+        color: #64748B;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* Bottom CTA */
+    .about-cta {
+        background: #172B4D;
+        border-radius: 12px;
+        padding: 40px 25px;
+        text-align: center;
+        color: white;
+        margin-top: 65px;
+    }
+
+    .about-cta h3 {
+        font-size: 25px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .about-cta p {
+        color: #D5DEEB;
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .about-btn {
+        display: inline-block;
+        background: #F97316;
+        color: white;
+        padding: 12px 27px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .about-btn:hover {
+        background: #EA580C;
+        color: white;
+        text-decoration: none;
+    }
+
+    @media (max-width: 767px) {
+        .about-hero {
+            padding: 55px 20px;
+        }
+
+        .about-hero h1 {
+            font-size: 32px;
+        }
+
+        .about-section {
+            padding-top: 40px;
+        }
+
+        .developer-section {
+            padding: 28px;
+        }
+    }
+</style>
+
+<div class="about-page">
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+
+            <span class="hero-tag">ABOUT MY SHOPPING CART</span>
+
+            <h1>Shopping Made Simple.</h1>
+
+            <p>
+                Welcome to My Shopping Cart! A full-stack e-commerce
+                web application built to make online shopping simple,
+                convenient and accessible.
+            </p>
+
+        </div>
+    </section>
+
+
+    <div class="container">
+
+        <!-- About the Project -->
+        <section class="about-section">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-7">
+                    <h2 class="section-heading">About the Project</h2>
+
+                    <div class="accent-line"></div>
+
+                    <p class="section-text">
+                        My Shopping Cart is a full-stack e-commerce
+                        application developed as a personal project.
+                        It provides a platform where users can browse
+                        products, explore different categories,
+                        view product details and add items to their cart.
+                    </p>
+
+                    <p class="section-text">
+                        The application focuses on combining a clean
+                        user interface with backend functionality,
+                        demonstrating how different components of a
+                        web application work together to deliver a
+                        smooth shopping experience.
+                    </p>
+                </div>
+
+                <div class="col-md-5 mt-4 mt-md-0">
+                    <div class="project-card">
+
+                        <div class="project-icon">🛒</div>
+
+                        <h4>Built for a Better Shopping Experience</h4>
+
+                        <p>
+                            From browsing products to managing a
+                            shopping cart, the application brings
+                            essential e-commerce functionality
+                            together in one place.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Developer Section -->
+        <section class="about-section">
+
+            <div class="developer-section">
+
+                <span class="developer-label">THE DEVELOPER</span>
+
+                <h3>Behind the Project</h3>
+
+                <div class="accent-line"></div>
+
+                <p>
+                    Hi! I'm the developer behind My Shopping Cart.
+                    I'm a software development enthusiast with an
+                    interest in building web applications and
+                    understanding how things work behind the scenes.
+                </p>
+
+                <p>
+                    I built this project to strengthen my skills
+                    in full-stack web development, explore Django's
+                    backend capabilities and gain practical experience
+                    working with frontend technologies, databases
+                    and application logic.
+                </p>
+
+                <p>
+                    This project represents my hands-on learning
+                    journey, where I focus on turning concepts into
+                    functional applications and continuously
+                    improving my development skills.
+                </p>
+
+                <div class="mt-3">
+                    <span class="developer-badge">Python</span>
+                    <span class="developer-badge">Django</span>
+                    <span class="developer-badge">HTML</span>
+                    <span class="developer-badge">CSS</span>
+                    <span class="developer-badge">JavaScript</span>
+                    <span class="developer-badge">Bootstrap</span>
+                    <span class="developer-badge">SQLite</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features Section -->
+        <section class="about-section">
+
+            <div class="text-center mb-5">
+
+                <h2 class="section-heading">What This Project Offers</h2>
+
+                <div class="accent-line mx-auto"></div>
+
+                <p class="section-text">
+                    A look at the core functionality of My Shopping Cart.
+                </p>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="project-icon">🛍️</div>
+
+                        <h5>Product Browsing</h5>
+
+                        <p>
+                            Explore products across different
+                            categories and view individual
+                            product details.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="project-icon">🛒</div>
+
+                        <h5>Shopping Cart</h5>
+
+                        <p>
+                            Add products to your cart and manage
+                            your shopping selections conveniently.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="project-icon">⚙️</div>
+
+                        <h5>Django Backend</h5>
+
+                        <p>
+                            Backend functionality powered by
+                            Django, with database models and
+                            server-side application logic.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Contact CTA -->
+        <section class="about-cta">
+
+            <h3>Have a Question?</h3>
+
+            <p>
+                Have feedback or want to get in touch?
+                I'd be happy to hear from you.
+            </p>
+
+            <a href="/shop/contact/" class="about-btn">
+                Contact Us &nbsp; →
+            </a>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

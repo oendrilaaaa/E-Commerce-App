@@ -1,0 +1,56 @@
+{% extends 'myshop/basic.html' %}
+
+{% block title %} {{prod.product_name}} of product view {% endblock %}
+
+{% block body %} 
+<div class="container my-4">
+    <div class="row">
+    <div class ="col-md-4">
+        <div class="row">
+            <img src="/media/{{prod.img}}"  width="250px" height="450px">
+        </div>
+        <div class="row my-2 ">
+            <button class="btn btn-primary mx-2">Buy Now</button>
+            <button class="btn btn-primary ">Add to Cart</button>
+            
+
+        </div>
+
+    </div>
+    <div class="col-md-8">
+        <h5><b>Rs. {{prod.price}}</b></h5>
+        <h5>{{prod.product_name}}</h5>
+        <p>{{prod.description}}</p>
+    </div>
+    </div>
+</div>
+ {% endblock %}
+ {% block js %}
+<script>
+  var cart = JSON.parse(localStorage.getItem('cart')) || {};
+
+  // show saved count on page load
+  document.getElementById('addcart').innerHTML = Object.keys(cart).length;
+
+  // initialize the popover once, shown on hover
+  $('#popcart').popover({
+    trigger: 'hover',
+    html: true,
+    placement: 'bottom',
+    content: '<h5>this is ur cart</h5>'
+  });
+
+  $('.cart').click(function () {
+    var idstr = this.id.toString();
+
+    if (cart[idstr] != undefined) {
+      cart[idstr] = cart[idstr] + 1;
+    } else {
+      cart[idstr] = 1;
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    document.getElementById('addcart').innerHTML = Object.keys(cart).length;
+  });
+</script>
+{% endblock %}
