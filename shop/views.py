@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Product, Contact, Orders, OrderUpdate
 from math import ceil
+from django.core import signing
 
 def index(request):
 
@@ -35,9 +36,23 @@ def contactUs(request):
 
 
 def tracker(request):
+    msg = ""
+    update=[]
+    order = None
+    token =""
     if request.method =='POST':
-            name = request.POST.get('name','')
-    return render(request, 'myshop/tracker.html')
+        order_id = request.POST.get('order_id','').strip()
+        email = request.POST.get('email','').strip()
+        if order_id.isdecimal():
+            order = Orders.objects.filter(order_id=order_id, email__iexact=email).first()
+            if order:
+                msg = "Order found: " + order.name
+                update = OrderUpdate.objects.filter(order_id = order.order_id).order_by('update_id')
+                token = signing.dumps(order.order_id)
+                
+            else:
+                msg = "Wrong order id or email"
+    return render(request, 'myshop/tracker.html',{'msg':msg, 'update':update, 'order':order, 'token':token})
 
 
 def search(request):

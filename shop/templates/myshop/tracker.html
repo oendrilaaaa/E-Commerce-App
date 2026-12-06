@@ -115,7 +115,7 @@
         <div class="form-row">
           <div class="form-group col-md-6">
             <label for="email">Email</label>
-            <input type="text" class="form-control" id="email" email="email" />
+            <input type="text" class="form-control" id="email" name="email" />
           </div>
 
           <div class="form-group col-md-2">
@@ -131,6 +131,12 @@
 
         <button type="submit" class="btn btn-primary">Track Order</button>
       </form>
+      <p>{{msg}}</p>
+      <ul id="update">
+        {% for u in update %}
+            <li> {{u.update_desc}} </li>
+        {% endfor %}
+      </ul>
     </div>
   </div>
 </div>
@@ -171,5 +177,15 @@
       document.location = "/shop"
     {% endif %}
 </script>
-
+{% if order %}
+<script>
+    const socket = new WebSocket("ws://" + window.location.host + "/ws/track/{{ token }}/")
+    socket.onmessage = (e) =>{
+        const data =  JSON.parse(e.data)
+        const li = document.createElement("li")
+        li.textContent  = data.msg
+        document.getElementById("update").appendChild(li)
+    }
+</script>
+{% endif %}
 {% endblock %}
